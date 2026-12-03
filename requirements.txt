@@ -25,7 +25,8 @@ langchain
 langchain-core
 langchain-mistralai         # Mistral chat model integration
 langchain-text-splitters    # chunking transcripts for summarisation and RAG
-
+langchain_community
+langchain-groq
 # --- RAG: ChromaDB + HuggingFace embeddings -------------------------------------
 chromadb
 langchain-chroma            # LangChain <-> Chroma vector store

@@ -1,1 +1,9 @@
 .env
+
+myvenv/
+
+downloads/
+
+__pycache__/
+
+vector_db
