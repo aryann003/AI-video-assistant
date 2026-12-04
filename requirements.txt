@@ -1,7 +1,7 @@
 # =============================================================================
-# AI Meeting Assistant - requirements.txt
-# Install with:  uv pip install -r requirements.txt   (or: pip install -r requirements.txt)
-# NOTE: Whisper and yt-dlp also need FFmpeg installed on your system (not a pip package).
+# AI Video Assistant - requirements.txt
+# Install with:  python -m pip install -r requirements.txt
+# NOTE: yt-dlp and pydub also need FFmpeg installed on your system (not a pip package).
 # =============================================================================
 
 # --- UI -----------------------------------------------------------------------
@@ -9,33 +9,27 @@ streamlit
 
 # --- Audio input (YouTube URLs + uploaded files) -------------------------------
 yt-dlp                      # download audio from YouTube URLs
-ffmpeg-python 
-py_dub              # Python wrapper (requires the FFmpeg binary on PATH)
+pydub                       # audio conversion and chunking (needs the FFmpeg binary on PATH)
 
-# --- Transcription (local Whisper) ---------------------------------------------
-openai-whisper              # local speech-to-text; task="translate" also covers Hindi -> English
-torch                       # required by openai-whisper and sentence-transformers
-# faster-whisper            # optional: faster, lighter alternative to openai-whisper
+# --- Transcription (local, CPU-friendly) ---------------------------------------
+faster-whisper              # fast local speech-to-text
+av<19                       # PyAV 19 removed an argument faster-whisper 1.2.1 still passes
+torch                       # required by sentence-transformers
+# openai-whisper            # alternative: use this instead of faster-whisper with the original transcriber.py
 
-# --- Translation (optional, for translating text outside Whisper) --------------
-deep-translator             # Hindi -> English text translation fallback
-
-# --- LLM: LangChain LCEL + Mistral API -----------------------------------------
+# --- LLM: LangChain LCEL + Groq ------------------------------------------------
 langchain
 langchain-core
-langchain-mistralai         # Mistral chat model integration
+langchain-groq              # Groq chat model integration
 langchain-text-splitters    # chunking transcripts for summarisation and RAG
-langchain_community
-langchain-groq
-# --- RAG: ChromaDB + HuggingFace embeddings -------------------------------------
+langchain-community
+langchain-mistralai         # still imported (unused) in summarize.py and rag_engine.py; remove once those imports are deleted
+
+# --- RAG: ChromaDB + local embeddings ------------------------------------------
 chromadb
 langchain-chroma            # LangChain <-> Chroma vector store
 langchain-huggingface       # HuggingFaceEmbeddings
-sentence-transformers       # embedding models, e.g. all-MiniLM-L6-v2
-
-# --- Export (PDF / TXT) --------------------------------------------------------
-fpdf2                       # PDF generation (use a Unicode TTF font for Hindi text)
-# reportlab                 # optional alternative PDF library
+sentence-transformers       # embedding model all-MiniLM-L6-v2
 
 # --- Config / utilities --------------------------------------------------------
-python-dotenv               # load MISTRAL_API_KEY from .env
+python-dotenv               # load GROQ_API_KEY from .env
